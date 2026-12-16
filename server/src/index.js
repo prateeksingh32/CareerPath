@@ -45,6 +45,13 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+app.get('/', (req, res) => {
+  res.json({
+    status: 'success',
+    message: 'CareerPath API is running',
+  });
+});
+
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/careers', careerRoutes);

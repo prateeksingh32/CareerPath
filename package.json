@@ -1,0 +1,13 @@
+{
+  "name": "career-discovery-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node -e \"const { spawn } = require('child_process'); ['server', 'client'].forEach(s => spawn('npm', ['run', s], { stdio: 'inherit', shell: true }));\"",
+    "client": "npm --prefix client run dev",
+    "server": "npm --prefix server run dev",
+    "ai": "cd ai-service && uv run uvicorn app.main:app --port 8000",
+    "seed": "npm --prefix server run seed",
+    "install:all": "npm --prefix client install && npm --prefix server install"
+  }
+}

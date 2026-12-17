@@ -3,7 +3,11 @@ import { memoryDB } from '../models/store.js';
 import { User } from '../models/User.js';
 import { getDbStatus } from '../config/db.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'careerpath_super_secret_jwt_key_2026_dev';
+const JWT_SECRET = process.env.JWT_SECRET || (
+  process.env.NODE_ENV === 'production'
+    ? (() => { throw new Error('FATAL: JWT_SECRET environment variable must be set in production.'); })()
+    : 'careerpath_super_secret_jwt_key_2026_dev'
+);
 
 export const generateToken = (userId) => {
   return jwt.sign({ id: userId }, JWT_SECRET, { expiresIn: '7d' });
